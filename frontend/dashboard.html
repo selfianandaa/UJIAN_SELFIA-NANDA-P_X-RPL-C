@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEMINJAMAN ALAT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .menu-transition {
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body class="bg-[#fff8fb] font-sans text-gray-700">
+
+    <!-- HEADER -->
+    <header class="bg-[#006994] text-white px-6 py-4 flex items-center justify-between shadow-md relative z-30">
+        <div class="flex items-center gap-3">
+            <button onclick="toggleSidebar()"
+                class="md:hidden text-white focus:outline-none p-1 rounded-lg border border-white/40">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold">PEMINJAMAN ALAT</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="flex min-h-[calc(100vh-88px)] relative">
+        <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-10 hidden md:hidden">
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar"
+            class="w-56 bg-white border-r border-gray-200 shadow-sm fixed md:static inset-y-0 left-0 z-20 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+            <nav class="py-4 mt-16 md:mt-0 font-medium">
+                <a href="dashboard.html"
+                    class="block px-6 py-3 bg-pink-100 text-[#d63384] border-l-4 border-[#d63384] font-bold">DASHBOARD</a>
+                <a href="alat.html"
+                    class="block px-6 py-3 text-gray-700 hover:bg-pink-50 hover:text-[#d63384] menu-transition">ALAT</a>
+                <a href="kategori.html"
+                    class="block px-6 py-3 text-gray-700 hover:bg-pink-50 hover:text-[#d63384] menu-transition">KATEGORI</a>
+                <a href="peminjaman.html"
+                    class="block px-6 py-3 text-gray-700 hover:bg-pink-50 hover:text-[#d63384] menu-transition">PEMINJAMAN</a>
+
+            </nav>
+        </aside>
+
+        <!-- CONTENT -->
+        <main class="flex-1 p-4 md:p-8 w-full overflow-x-hidden">
+            <section class="mb-6">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Ringkasan Dashboard</h2>
+                <p class="text-gray-500 mt-1 text-sm md:text-base">Peminjaman hari ini</p>
+            </section>
+
+            <!-- CARDS STATISTIK -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-pink-100 card-hover">
+                    <p class="text-xs font-bold text-gray-400 uppercase">Total Alat Dipinjam</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">9</h3>
+                    <span class="text-xs text-green-500 font-semibold mt-2 inline-block">Peminjaman tercatat</span>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-pink-100 card-hover">
+                    <p class="text-xs font-bold text-gray-400 uppercase">Total Alat</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">78</h3>
+                    <span class="text-xs text-gray-500 mt-2 inline-block">Alat terdaftar</span>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-pink-100 card-hover">
+                    <p class="text-xs font-bold text-gray-400 uppercase">Total Peminjaman</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">4</h3>
+                    <span class="text-xs text-blue-500 font-semibold mt-2 inline-block">Pengguna terdaftar</span>
+                </div>
+            </div>
+
+            <!-- TABEL TRANSAKSI PEMINJAMAN-->
+            <section class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-[#d63384] text-white px-5 py-4">
+                    <h3 class="text-lg font-bold">Peminjaman Terbaru</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[650px]">
+                        <thead class="bg-pink-50">
+                            <tr>
+                                <th class="px-5 py-3 text-left font-bold">ID Peminjaman</th>
+                                <th class="px-5 py-3 text-left font-bold">Nama Peminjam</th>
+                                <th class="px-5 py-3 text-left font-bold">Id Alat</th>
+                                <th class="px-5 py-3 text-left font-bold">Tanggal Peminjaman</th>
+                                <th class="px-5 py-3 text-left font-bold">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-pink-50/50">
+                                <td class="px-5 py-4 font-semibold">1</td>
+                                <td class="px-5 py-4">Fia</td>
+                                <td class="px-5 py-4">1</td>
+                                <td class="px-5 py-4">2026-11-02</td>
+                                <td class="px-5 py-4">Dipinjam</span>
+                                     
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-pink-50/50">
+                                <td class="px-5 py-4 font-semibold">2</td>
+                                <td class="px-5 py-4">Alya</td>
+                                <td class="px-5 py-4">2</td>
+                                <td class="px-5 py-4">2026-10-29</td>
+                                <td class="px-5 py-4">Dipinjam</span>
+                                
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-pink-50/50">
+                                <td class="px-5 py-4 font-semibold">3</td>
+                                <td class="px-5 py-4">Tasya</td>
+                                <td class="px-5 py-4">3</td>
+                                <td class="px-5 py-4">2026-11-03</td>
+                                <td class="px-5 py-4">Dipinjam</span>
+                                
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-pink-50/50">
+                                <td class="px-5 py-4 font-semibold">4</td>
+                                <td class="px-5 py-4">Hima</td>
+                                <td class="px-5 py-4">3</td>
+                                <td class="px-5 py-4">2026-11-04</td>
+                                <td class="px-5 py-4">Dipinjam</span>
+                                
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("-translate-x-full");
+            document.getElementById("sidebarOverlay").classList.toggle("hidden");
+        }
+
+    </script>
+</body>
+
+</html>

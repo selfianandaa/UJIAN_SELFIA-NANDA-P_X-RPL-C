@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEMINJAMAN ALAT </title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .menu-transition {
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+  </style>
+</head>
+
+<body class="bg-[#fff8fb] font-sans text-gray-700">
+
+  <header class="bg-[#006994] text-white px-6 py-4 flex items-center justify-between shadow-md relative z-30">
+
+    <div class="flex items-center gap-3">
+
+      <button onclick="toggleSidebar()"
+        class="md:hidden text-white focus:outline-none p-1 rounded-lg border border-white/40">
+
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16">
+          </path>
+        </svg>
+
+      </button>
+
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold">
+          Kategori Alat
+        </h1>
+      </div>
+
+    </div>
+
+  </header>
+
+  <div class="flex min-h-[calc(100vh-88px)] relative">
+
+    <!-- Overlay Mobile -->
+    <div id="sidebarOverlay"
+      onclick="toggleSidebar()"
+      class="fixed inset-0 bg-black/50 z-10 hidden md:hidden">
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+      class="w-56 bg-white border-r border-gray-200 shadow-sm fixed md:static inset-y-0 left-0 z-20 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+
+      <nav class="py-4 mt-16 md:mt-0 font-medium">
+
+        <a href="dashboard.html"
+          class="block px-6 py-3 text-gray-700 hover:bg-pink-50 hover:text-[#d63384] menu-transition">
+          DASHBOARD
+        </a>
+
+        <a href="alat.html"
+          class="block px-6 py-3 text-gray-700 hover:bg-pink-50 hover:text-[#d63384] menu-transition">
+          ALAT
+        </a>
+
+        <a href="kategori.html"
+          class="block px-6 py-3 bg-pink-100 text-[#d63384] border-l-4 border-[#d63384] font-bold">
+          KATEGORI
+        </a>
+
+        <a href="peminjaman.html"
+          class="block px-6 py-3 text-gray-700 hover:bg-pink-50 hover:text-[#d63384] menu-transition">
+          PEMINJAMAN
+        </a>
+
+      </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-8 w-full overflow-x-hidden">
+
+      <section class="mb-5">
+
+        <div>
+
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-800">
+            Kelola Kategori
+          </h2>
+
+          <p class="text-gray-500 mt-1 text-sm md:text-base">
+            Kelola daftar kategori alat
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- Tabel Kategori -->
+      <section class="bg-white rounded-xl shadow-md overflow-hidden">
+
+        <div class="bg-[#d63384] text-white px-5 py-4">
+
+          <h3 class="text-lg font-bold">
+            Daftar Kategori
+          </h3>
+
+        </div>
+
+        <div class="overflow-x-auto">
+
+          <table class="w-full min-w-[500px]">
+
+            <thead class="bg-pink-50">
+
+              <tr>
+
+                <th class="px-5 py-3 text-left font-bold">
+                  ID Kategori
+                </th>
+
+                <th class="px-5 py-3 text-left font-bold">
+                  Nama Kategori
+                </th>
+
+                <th class="px-5 py-3 text-left font-bold">
+                  Deskripsi
+                </th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="tabelKategori"></tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+
+    const API_URL = "http://localhost:3000/api/kategori-alat";
+
+    const tabel = document.getElementById("tabelKategori");
+
+
+    // Toggle Sidebar
+    function toggleSidebar() {
+
+      document
+        .getElementById("sidebar")
+        .classList
+        .toggle("-translate-x-full");
+
+      document
+        .getElementById("sidebarOverlay")
+        .classList
+        .toggle("hidden");
+
+    }
+
+
+    // Tampilkan Data Kategori
+    async function tampilkanKategori() {
+
+      try {
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+          throw new Error("Gagal mengambil data kategori");
+        }
+
+        const data = await response.json();
+
+        tabel.innerHTML = "";
+
+
+        if (!Array.isArray(data) || data.length === 0) {
+
+          tabel.innerHTML = `
+            <tr>
+              <td colspan="3"
+                class="text-center py-10 text-gray-500">
+                Data kategori tidak ditemukan.
+              </td>
+            </tr>
+          `;
+
+          return;
+
+        }
+
+
+        data.forEach(kategori => {
+
+          const baris = document.createElement("tr");
+
+          baris.className =
+            "border-b hover:bg-pink-50";
+
+
+          baris.innerHTML = `
+
+            <td class="px-5 py-4">
+              ${kategori.id_kategori}
+            </td>
+
+            <td class="px-5 py-4 font-semibold">
+              ${kategori.nama_kategori}
+            </td>
+
+            <td class="px-5 py-4">
+              ${kategori.deskripsi || "-"}
+            </td>
+
+          `;
+
+          tabel.appendChild(baris);
+
+        });
+
+
+      } catch (error) {
+
+        console.error(error);
+
+        tabel.innerHTML = `
+
+          <tr>
+
+            <td colspan="3"
+              class="text-center py-10 text-red-500">
+
+              Gagal mengambil data kategori.
+
+              <br>
+
+              Pastikan backend berjalan di
+
+              <b>http://localhost:3000</b>
+
+            </td>
+
+          </tr>
+
+        `;
+
+      }
+
+    }
+
+
+    // Jalankan saat halaman dibuka
+    tampilkanKategori();
+
+  </script>
+
+</body>
+
+</html>
